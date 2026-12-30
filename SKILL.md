@@ -5,24 +5,29 @@ description: Persistent journal and long-term memory in the Logseq graph "Agent 
 
 # Logseq Agent Memory
 
-The Logseq graph **Agent Memory** is this agent's journal (dated pages) and memory: `#Learning` (how-to, lookups, gotchas), `#Memory` (facts, preferences, decisions).
+The Logseq graph **Agent Memory** is this agent's journal (dated pages) and memory.
 
-- Load the `logseq-cli` skill first; always pass `--graph "Agent Memory"` and `--output json`.
+- The Examples cover routine logging; load the `logseq-cli` skill when a command is unclear or you need other operations. Always pass `--graph "Agent Memory"` and `--output json`.
 - Assume the graph exists and is ready. Never check, create, or repair it. If a command fails because the graph does not exist, tell the user to run `setup.sh` from this skill folder — don't run it yourself.
 
 ## Core loop
 
-1. **Look here first.** Before researching or deciding:
+1. Before researching or deciding, check memory for the exact names in the task: tools, libraries, commands, projects, concepts, error messages. If a page exists for one, read that page and the blocks linking to it for earlier findings, decisions, commands, and gotchas:
 
    ```sh
-   logseq search block --graph "Agent Memory" --content "keyword" --output json
-   logseq query --graph "Agent Memory" --query '[:find (pull ?b [:db/id :block/title]) :where [?b :block/tags ?t] [?t :block/title "Memory"]]' --output json
-   logseq query --graph "Agent Memory" --query '[:find (pull ?b [:db/id :block/title]) :where [?b :block/tags ?t] [?t :block/title "Learning"]]' --output json
+   logseq show --graph "Agent Memory" --page "Name" --linked-references true --ref-id-footer false
    ```
 
-   Read relevant hits with `logseq show --graph "Agent Memory" --id <id>`. If memory answers it, use it and cite where it came from.
-2. **Document what you find or finish** (below). If memory lacked it, write it down so the next session finds it here first.
-3. **Verify** writes (returned id / `show`).
+   If that isn't enough, search page names, then blocks, for those specific terms:
+
+   ```sh
+   logseq search page --graph "Agent Memory" --content "keyword" --output json
+   logseq search block --graph "Agent Memory" --content "keyword" --output json
+   ```
+
+   Read other relevant hits with `logseq show --graph "Agent Memory" --id <id>`. If memory answers it, use it and cite where it came from.
+2. Document what you find — especially if memory lacked it — or finish (below).
+3. Verify writes (returned id / `show`).
 
 ## What goes where
 
@@ -44,7 +49,7 @@ The Logseq graph **Agent Memory** is this agent's journal (dated pages) and memo
 - 1–5 bullets per entry; one idea per block.
 - Link the source of each piece of information (URL, doc, file, `[[Page]]`).
 - Write only observed facts; no chatter, secrets, or credentials.
-- Search first; update existing blocks in place (`upsert block --id <id>`) only on today's journal or other pages — never change older journal pages. Don't duplicate.
+- Update existing blocks in place (`upsert block --id <id>`) only on today's journal or other pages — never change older journal pages; don't duplicate.
 
 ## Examples
 
