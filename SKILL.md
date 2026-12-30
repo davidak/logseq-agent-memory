@@ -12,20 +12,15 @@ The Logseq graph **Agent Memory** is this agent's journal (dated pages) and memo
 
 ## Core loop
 
-1. Before researching or deciding, check memory for the exact names in the task: tools, libraries, commands, projects, concepts, error messages. If a page exists for one, read that page and the blocks linking to it for earlier findings, decisions, commands, and gotchas:
+1. Before researching or deciding, look in memory for the information the task needs. Read the page for each topic involved and the blocks linking to it; if that lacks the answer, search page names, then blocks, for specific terms:
 
    ```sh
    logseq show --graph "Agent Memory" --page "Name" --linked-references true --ref-id-footer false
-   ```
-
-   If that isn't enough, search page names, then blocks, for those specific terms:
-
-   ```sh
    logseq search page --graph "Agent Memory" --content "keyword" --output json
    logseq search block --graph "Agent Memory" --content "keyword" --output json
    ```
 
-   Read other relevant hits with `logseq show --graph "Agent Memory" --id <id>`. If memory answers it, use it and cite where it came from.
+   Read relevant hits with `logseq show --graph "Agent Memory" --id <id> --ref-id-footer false`. If memory answers it, use it and cite where it came from.
 2. Document what you find — especially if memory lacked it — or finish (below).
 3. Verify writes (returned id / `show`).
 
