@@ -40,6 +40,8 @@ The Logseq graph **Agent Memory** is this agent's journal (dated pages) and memo
 - Write only observed facts; no chatter, secrets, or credentials.
 - Search first; update existing blocks in place (`upsert block --id <id>`) only on today's journal or other pages — never change older journal pages. Don't duplicate.
 
+## Examples
+
 ```sh
 # Work done (no target = today's journal, appended in order)
 logseq upsert block --graph "Agent Memory" \
