@@ -44,23 +44,16 @@ The Logseq graph **Agent Memory** is this agent's journal (dated pages) and memo
 
 ```sh
 # Work done (no target = today's journal, appended in order)
-logseq upsert block --graph "Agent Memory" \
-  --content 'Created [[Agent Memory]] graph; verified with `graph info`' --output json
+logseq upsert block --graph "Agent Memory" --content 'Created [[Agent Memory]] graph; verified with `graph info`' --output json
 
 # Learning from today
-logseq upsert block --graph "Agent Memory" \
-  --content 'Found the repo uses pnpm instead of npm' \
-  --update-tags '["Learning"]' --output json
+logseq upsert block --graph "Agent Memory" --content 'Found the repo uses pnpm instead of npm' --update-tags '["Learning"]' --output json
 
 # Memory from today
-logseq upsert block --graph "Agent Memory" \
-  --content 'User prefers Logseq entries as block trees' \
-  --update-tags '["Memory"]' --output json
+logseq upsert block --graph "Agent Memory" --content 'User prefers Logseq entries as block trees' --update-tags '["Memory"]' --output json
 
 # Durable info about a tool/topic -> its page
-logseq upsert block --graph "Agent Memory" --target-page "Logseq CLI" \
-  --content '`graph create` returns before init completes; verify with `graph info`' \
-  --update-tags '["Learning"]' --output json
+logseq upsert block --graph "Agent Memory" --target-page "Logseq CLI" --content '`graph create` returns before init completes; verify with `graph info`' --update-tags '["Learning"]' --output json
 
 # Follow-up task (no target = today's journal)
 logseq upsert task --graph "Agent Memory" --content 'Review memory dashboard' --status todo --scheduled "2026-12-31T09:00:00.000Z" --output json
