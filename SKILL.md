@@ -27,15 +27,21 @@ The Logseq graph **Agent Memory** is this agent's journal (dated pages) and memo
 ## What goes where
 
 - **Today's journal** — today's work and anything found today, appended as top-level blocks in chronological order as things happen (no section headings):
-  - Plain bullet: work done and outcome, with key specifics (command, path, PR/URL, version)
+  - Plain bullet: work done and outcome
   - Tag `Learning`: what you learned or found today
   - Tag `Memory`: facts, preferences, decisions from today
   - Task (`upsert task`): open follow-ups
 - **Pages** — link topics, concepts and things (e.g. software tools used) with `[[Page Name]]`. Durable info for the long term (e.g. what a tool does) goes on its page.
 
+## Style
+
+- Brief impersonal work-log notes for the high-level work done: no "Today" or "I", lead with the action or subject, and make sense out of context (search, linked references).
+- Work entries: headline bullet first; child bullets for details only if they could matter later (commands, paths, gotchas); skip routine details.
+- `Learning`/`Memory`: separate tagged blocks for information that could matter later.
+
 ## Rules
 
-- 1–5 bullets per entry; one idea per block; self-contained.
+- 1–5 bullets per entry; one idea per block.
 - Link the source of each piece of information (URL, doc, file, `[[Page]]`).
 - Write only observed facts; no chatter, secrets, or credentials.
 - Search first; update existing blocks in place (`upsert block --id <id>`) only on today's journal or other pages — never change older journal pages. Don't duplicate.
