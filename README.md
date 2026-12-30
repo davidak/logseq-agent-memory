@@ -58,7 +58,7 @@ Short prompt to hand to an agent:
 
 ## Files
 
-- `SKILL.md` — the skill itself: recall-first loop, finished-work logging, journal sections and tags, setup/repair notes.
+- `SKILL.md` — the skill itself: recall-first loop, chronological journal logging, tags, and conventions.
 - `setup.sh` — safe, idempotent initial setup for the graph and its schema.
 - `README.md` — this file.
 

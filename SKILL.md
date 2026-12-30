@@ -26,47 +26,40 @@ The Logseq graph **Agent Memory** is this agent's journal (dated pages) and memo
 
 ## What goes where
 
-- **Today's journal** — today's work and anything found today. Top-level section blocks (create a missing one once per day, then append child bullets):
-  - `**Did**` — work done and outcome, with key specifics (command, path, PR/URL, version); plain bullets
-  - `**Learned**` — what you learned or found today; tag `Learning`, property `Area`
-  - `**Remember**` — facts, preferences, decisions from today; tag `Memory`, property `Kind`
-  - `**Follow-ups**` — open items as real tasks
+- **Today's journal** — today's work and anything found today, appended as top-level blocks in chronological order as things happen (no section headings):
+  - Plain bullet: work done and outcome, with key specifics (command, path, PR/URL, version)
+  - Tag `Learning` (property `Area`): what you learned or found today
+  - Tag `Memory` (property `Kind`): facts, preferences, decisions from today
+  - Task (`upsert task`): open follow-ups
 - **Pages** — link topics, concepts and things (e.g. software tools used) with `[[Page Name]]`. Durable info for the long term (e.g. what a tool does) goes on its page.
 
 Rules: 1–5 bullets; one idea per block; self-contained; no chatter or secrets. Search first; update existing blocks in place (`upsert block --id <id>`) only on today's journal or other pages — never change older journal pages; don't duplicate.
 
 ```sh
-# Today's journal page id + its blocks/sections
-logseq query --graph "Agent Memory" --query '[:find (pull ?p [:db/id :block/title]) . :in $ ?day :where [?p :block/journal-day ?day]]' --inputs '[:today]' --output json
-logseq show --graph "Agent Memory" --id <page-id> --ref-id-footer true
-
-# Missing section (no target = today's journal) -> section id
-logseq upsert block --graph "Agent Memory" --content '**Did**' --output json
-
-# Bullet under a section
-logseq upsert block --graph "Agent Memory" --target-id <section-id> --pos last-child \
+# Work done (no target = today's journal, appended in order)
+logseq upsert block --graph "Agent Memory" \
   --content 'Created [[Agent Memory]] graph; verified with `graph info`' --output json
 
-# Learning from today (journal **Learned**)
-logseq upsert block --graph "Agent Memory" --target-id <learned-id> --pos last-child \
+# Learning from today
+logseq upsert block --graph "Agent Memory" \
   --content 'Found the repo uses pnpm instead of npm' \
   --update-tags '["Learning"]' --update-properties '{:Area "codebase"}' --output json
+
+# Memory from today
+logseq upsert block --graph "Agent Memory" \
+  --content 'User prefers Logseq entries as block trees' \
+  --update-tags '["Memory"]' --update-properties '{:Kind "preference"}' --output json
 
 # Durable info about a tool/topic -> its page
 logseq upsert block --graph "Agent Memory" --target-page "Logseq CLI" \
   --content '`graph create` returns before init completes; verify with `graph info`' \
   --update-tags '["Learning"]' --update-properties '{:Area "tool"}' --output json
 
-# Memory from today (journal **Remember**)
-logseq upsert block --graph "Agent Memory" --target-id <remember-id> --pos last-child \
-  --content 'User prefers Logseq entries as block trees' \
-  --update-tags '["Memory"]' --update-properties '{:Kind "preference"}' --output json
-
 # Follow-up task (no target = today's journal)
 logseq upsert task --graph "Agent Memory" --content 'Review memory dashboard' --status todo --scheduled "2026-12-31T09:00:00.000Z" --output json
 ```
 
-`upsert task` takes `--target-page` only (no `--target-id`/`--pos`).
+`upsert task` has no `--target-id`; omit the target to add it to today's journal.
 
 ## Notes
 
