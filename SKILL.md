@@ -33,7 +33,7 @@ The Logseq graph **Agent Memory** is this agent's journal (dated pages) and memo
   - `**Follow-ups**` — open items as real tasks
 - **Pages** — link topics, concepts and things (e.g. software tools used) with `[[Page Name]]`. Durable info for the long term (e.g. what a tool does) goes on its page.
 
-Rules: 1–5 bullets; one idea per block; self-contained; no chatter or secrets. Search first; update existing blocks in place (`upsert block --id <id>`), don't duplicate.
+Rules: 1–5 bullets; one idea per block; self-contained; no chatter or secrets. Search first; update existing blocks in place (`upsert block --id <id>`) only on today's journal or other pages — never change older journal pages; don't duplicate.
 
 ```sh
 # Today's journal page id + its blocks/sections
