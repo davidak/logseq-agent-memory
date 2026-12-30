@@ -28,8 +28,8 @@ The Logseq graph **Agent Memory** is this agent's journal (dated pages) and memo
 
 - **Today's journal** — today's work and anything found today, appended as top-level blocks in chronological order as things happen (no section headings):
   - Plain bullet: work done and outcome, with key specifics (command, path, PR/URL, version)
-  - Tag `Learning` (property `Area`): what you learned or found today
-  - Tag `Memory` (property `Kind`): facts, preferences, decisions from today
+  - Tag `Learning`: what you learned or found today
+  - Tag `Memory`: facts, preferences, decisions from today
   - Task (`upsert task`): open follow-ups
 - **Pages** — link topics, concepts and things (e.g. software tools used) with `[[Page Name]]`. Durable info for the long term (e.g. what a tool does) goes on its page.
 
@@ -37,7 +37,7 @@ The Logseq graph **Agent Memory** is this agent's journal (dated pages) and memo
 
 - 1–5 bullets per entry; one idea per block; self-contained.
 - Link the source of each piece of information (URL, doc, file, `[[Page]]`).
-- No chatter, secrets, or credentials.
+- Write only observed facts; no chatter, secrets, or credentials.
 - Search first; update existing blocks in place (`upsert block --id <id>`) only on today's journal or other pages — never change older journal pages. Don't duplicate.
 
 ```sh
@@ -48,26 +48,20 @@ logseq upsert block --graph "Agent Memory" \
 # Learning from today
 logseq upsert block --graph "Agent Memory" \
   --content 'Found the repo uses pnpm instead of npm' \
-  --update-tags '["Learning"]' --update-properties '{:Area "codebase"}' --output json
+  --update-tags '["Learning"]' --output json
 
 # Memory from today
 logseq upsert block --graph "Agent Memory" \
   --content 'User prefers Logseq entries as block trees' \
-  --update-tags '["Memory"]' --update-properties '{:Kind "preference"}' --output json
+  --update-tags '["Memory"]' --output json
 
 # Durable info about a tool/topic -> its page
 logseq upsert block --graph "Agent Memory" --target-page "Logseq CLI" \
   --content '`graph create` returns before init completes; verify with `graph info`' \
-  --update-tags '["Learning"]' --update-properties '{:Area "tool"}' --output json
+  --update-tags '["Learning"]' --output json
 
 # Follow-up task (no target = today's journal)
 logseq upsert task --graph "Agent Memory" --content 'Review memory dashboard' --status todo --scheduled "2026-12-31T09:00:00.000Z" --output json
 ```
 
 `upsert task` has no `--target-id`; omit the target to add it to today's journal.
-
-## Notes
-
-- Properties by name (`{:Area "tool"}`, `{:Kind "preference"}`); never hardcode idents with random suffixes.
-- `Area`: `tool`, `process`, `domain`, `codebase`. `Kind`: `preference`, `decision`, `fact`.
-- Write only observed facts.

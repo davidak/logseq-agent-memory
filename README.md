@@ -27,7 +27,7 @@ Then add the line above to each agent's global instruction file (or symlink thos
 
 ## Setup script (`setup.sh`)
 
-`setup.sh` creates the Logseq graph `Agent Memory` and its schema — properties `AgentMemorySchema`, `Area`, `Kind` and tags `Learning`, `Memory` — and adds a first journal entry on a newly created graph. If the graph already exists and is ours (it has the `AgentMemorySchema` marker property), the script only ensures missing schema pieces; it is safe to re-run.
+`setup.sh` creates the Logseq graph `Agent Memory` and its schema — the `AgentMemorySchema` marker property and tags `Learning`, `Memory` — and adds a first journal entry on a newly created graph. If the graph already exists and is ours (it has the `AgentMemorySchema` marker property), the script only ensures missing schema pieces; it is safe to re-run.
 
 **Safety guard:** if a graph named `Agent Memory` already exists but does **not** have the `AgentMemorySchema` marker property, `setup.sh` stops without changing anything, because that graph may be a random graph of yours. Rename that existing graph (for example in the Logseq app), then run setup again manually.
 

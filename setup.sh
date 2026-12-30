@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Initial setup for logseq-agent-memory.
 # Creates the Logseq graph "Agent Memory" and its schema (marker property
-# AgentMemorySchema, Area/Kind properties, Learning/Memory tags), or completes
-# missing schema pieces if our graph already exists. Safe to re-run.
+# AgentMemorySchema, tags Learning/Memory), or completes missing schema pieces
+# if our graph already exists. Safe to re-run.
 #
 # Safety guard: if a graph named "Agent Memory" already exists but does NOT
 # have the AgentMemorySchema marker property, stop without changing anything
@@ -61,12 +61,10 @@ else
   logseq upsert property --graph "$GRAPH" --name "$MARKER_PROPERTY" --type default --cardinality one >/dev/null
 fi
 
-echo "Ensuring schema (properties: $MARKER_PROPERTY, Area, Kind; tags: Learning, Memory)..."
+echo "Ensuring schema (property: $MARKER_PROPERTY; tags: Learning, Memory)..."
 logseq upsert property --graph "$GRAPH" --name "$MARKER_PROPERTY" --type default --cardinality one >/dev/null
-logseq upsert property --graph "$GRAPH" --name Area --type default --cardinality one >/dev/null
-logseq upsert property --graph "$GRAPH" --name Kind --type default --cardinality one >/dev/null
-logseq upsert tag --graph "$GRAPH" --name Learning --add-properties '["Area"]' >/dev/null
-logseq upsert tag --graph "$GRAPH" --name Memory --add-properties '["Kind"]' >/dev/null
+logseq upsert tag --graph "$GRAPH" --name Learning >/dev/null
+logseq upsert tag --graph "$GRAPH" --name Memory >/dev/null
 
 if [ "$created" = "1" ]; then
   echo "Adding first journal entry..."
